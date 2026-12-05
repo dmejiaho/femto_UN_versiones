@@ -7,7 +7,7 @@ Evolución del procesador RISC-V **femto_UN** (Universidad Nacional de Colombia)
 | V1 | [`v1_base/`](v1_base/) | Diseño fabricado con los errores corregidos: RAM con WREN, 32 bits y 2 bytes de dirección; flash sin pérdida de la primera instrucción; núcleo sin latches | Verificada en simulación, cocotb, post-síntesis y post-layout (flujo de Tiny Tapeout con LibreLane: DRC 0, LVS 0) |
 | V2 | [`v2_spi_unico_irq/`](v2_spi_unico_irq/) | Bus SPI único para flash y RAM, e interrupciones (`mtvec`, `mepc`, `mret`) | Verificada en simulación, cocotb, post-síntesis y post-layout (flujo de Tiny Tapeout con LibreLane); probada en FPGA |
 | V3 | [`v3_spi_unico_openram_irq/`](v3_spi_unico_openram_irq/) | Banco de registros en una SRAM de OpenRAM (`sky130_sram_32x32`) y comparación de área | Verificada en simulación, cocotb, post-síntesis y post-layout (flujo de Tiny Tapeout con la macro: LVS 0, DRC 0 fuera de la macro); 84 818 µm² después del layout (−20,6 % frente a la V2) |
-| V4 | [`v4_memorias_dualport/`](v4_memorias_dualport/) | Pila y RAM de variables en OpenRAM, banco de registros de dos puertos | Verificada en simulación, cocotb y post-síntesis; pila y RAM: 122 322 µm² sin el banco de 2 puertos |
+| V4 | [`v4_memorias_dualport/`](v4_memorias_dualport/) | Pila y RAM de variables en OpenRAM, banco de registros de dos puertos | Verificada en simulación, cocotb, post-síntesis y post-layout (flujo de Tiny Tapeout con tres macros en 4×4 tiles: LVS 0, DRC 0 fuera de las macros); 204 110 µm² después del layout, 80 % en las memorias |
 
 ## Placa de pruebas
 
@@ -17,13 +17,13 @@ Evolución del procesador RISC-V **femto_UN** (Universidad Nacional de Colombia)
 
 Icarus Verilog 12, GTKWave, Yosys, cocotb 2 (Python) y, para ensamblar programas, la toolchain `riscv-none-elf-gcc` (xPack).
 
-Para el flujo físico (V1, V2 y V3, carpeta `tinytapeout/` de cada versión), las mismas herramientas que usa Tiny Tapeout:
+Para el flujo físico (V1 a V4, carpeta `tinytapeout/` de cada versión), las mismas herramientas que usa Tiny Tapeout:
 
 - **tt-support-tools** (`tt_tool.py`): scripts de Tiny Tapeout que preparan la configuración, lanzan LibreLane y generan resúmenes, la netlist de entrega y la imagen del layout.
 - **LibreLane 2.4.2** (en Docker): flujo de RTL a GDS. Usa Yosys (síntesis), OpenROAD (floorplan, colocación, árbol de reloj, ruteo, antenas y análisis de tiempos), Magic y KLayout (DRC y GDS) y Netgen (LVS).
 - **PDK sky130A** de SkyWater, descargado con ciel.
 - **Docker** y Python 3.12 para el entorno de LibreLane.
-- **OpenRAM** (V3): genera la macro SRAM `sky130_sram_32x32` (GDS, LEF, `.lib` y modelo Verilog) con su propio PDK sky130 (`v3_spi_unico_openram_irq/macros/generar_macro.sh`).
+- **OpenRAM** (V3 y V4): genera las macros SRAM `sky130_sram_32x32` y `sky130_sram_32x32_1rw1r` (GDS, LEF, `.lib` y modelo Verilog) con su propio PDK sky130 (`macros/generar_macro.sh` de cada versión).
 
 ## Referencias
 
