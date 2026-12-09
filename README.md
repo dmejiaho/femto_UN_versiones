@@ -20,7 +20,6 @@ Antes de las versiones nuevas, el chip femto_UN fabricado en TTSKY25b se probó 
 
 | Problema | Efecto en las pruebas |
 |---|---|
-| El reloj SPI nunca se detiene y CS puede bajar con SCK en alto | La memoria pierde el primer bit del comando: un READ (`03`) llega como `06` (WREN) y un WRITE (`02`) como `04` (WRDI). Después del reset, las dos primeras lecturas de la flash se pierden |
 | La flash se lee con un bit de más (65 flancos) | El programa se graba corrido un bit (`firmware_shifted.bin`) |
 | El controlador de la RAM nunca envía WREN | La FM25V02 rechaza todas las escrituras |
 | La lectura de la RAM captura 31 bits | El bit 31 de cada palabra leída no es válido; los programas lo descartan |
